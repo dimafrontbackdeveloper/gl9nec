@@ -11,39 +11,86 @@
 	width: 100%;
 }
 
+/* ===== ЛОГО ===== */
+
 .logo__img {
 	width: 204px;
 }
+
+/* ===== НАВИГАЦИЯ ===== */
+
 .nav__list {
 	display: flex;
 	gap: 30px;
 }
+
 .nav__link {
 	font-size: 15px;
 	color: var(--text-muted);
-	transition: 0.3s;
+	position: relative;
+	transition: color 0.3s ease;
 }
+
+/* underline анимация */
+
+.nav__link::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: -4px;
+	width: 0%;
+	height: 2px;
+	background: #5a00ff;
+	transition: width 0.3s ease;
+}
+
 .nav__link:hover {
 	color: var(--black);
 }
+
+.nav__link:hover::after {
+	width: 100%;
+}
+
+/* ===== ПРАВАЯ ЧАСТЬ ===== */
 
 .header__right {
 	display: flex;
 	align-items: center;
 	gap: 30px;
 }
+
+/* ===== СОЦСЕТИ ===== */
+
 .socials {
 	display: flex;
 	gap: 10px;
 }
+
+.socials__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform 0.25s ease;
+}
+
 .socials__link img {
 	width: 32px;
 	height: 32px;
+	transition:
+		transform 0.25s ease,
+		filter 0.25s ease;
 }
-.contact-info__phone {
-	font-size: 18px;
-	font-weight: 700;
+
+/* hover эффект */
+
+.socials__link:hover img {
+	transform: translateY(-4px) scale(1.15);
+	filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
 }
+
+/* ===== КОНТАКТЫ ===== */
+
 .contact-info__time {
 	display: block;
 	font-size: 11px;
@@ -51,11 +98,70 @@
 	text-align: right;
 }
 
+/* номер телефона */
+
+.contact-info__phone {
+	font-size: 18px;
+	font-weight: 700;
+	position: relative;
+	display: inline-block;
+	transition:
+		transform 0.2s ease,
+		color 0.2s ease;
+
+	animation: phonePulse 2.5s infinite;
+}
+
+/* пульс */
+
+@keyframes phonePulse {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.05);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+/* hover */
+
+.contact-info__phone:hover {
+	color: #5a00ff;
+	transform: scale(1.08);
+	animation: phoneShake 0.4s;
+}
+
+/* shake */
+
+@keyframes phoneShake {
+	0% {
+		transform: translateX(0);
+	}
+	25% {
+		transform: translateX(-2px);
+	}
+	50% {
+		transform: translateX(2px);
+	}
+	75% {
+		transform: translateX(-2px);
+	}
+	100% {
+		transform: translateX(0);
+	}
+}
+
+/* ===== АДАПТИВ ===== */
+
 @media (max-width: 992px) {
 	.header__right {
 		display: none;
 	}
 }
+
 @media (max-width: 768px) {
 	.nav {
 		display: none;
