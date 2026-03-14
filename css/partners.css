@@ -63,6 +63,10 @@
 }
 
 @media (max-width: 576px) {
+	.partners__grid {
+		justify-content: center;
+	}
+
 	.partners__title {
 		font-size: 32px;
 	}
