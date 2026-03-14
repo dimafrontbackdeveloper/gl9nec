@@ -66,6 +66,8 @@
 
 /* NAV BUTTONS */
 
+/* NAV BUTTONS */
+
 .nav-btn {
 	position: absolute;
 	top: 50%;
@@ -78,6 +80,7 @@
 	border: 1px solid #eaeaea;
 
 	background: #fff;
+	color: var(--blue-main);
 
 	display: flex;
 	align-items: center;
@@ -92,44 +95,45 @@
 .nav-btn svg {
 	width: 24px;
 	height: 24px;
+	transition: transform 0.35s ease;
 }
 
-/* LEFT */
+/* POSITION */
 
 .nav-btn.prev {
 	left: -25px;
-	color: var(--blue-main);
 }
-
-/* RIGHT */
 
 .nav-btn.next {
 	right: -25px;
-	background-color: var(--yellow-main);
-	border-color: var(--yellow-main);
-	color: #000;
 }
 
 /* HOVER */
 
 .nav-btn:hover {
-	transform: translateY(-50%) scale(1.05);
-	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-	background-color: var(--blue-main);
+	background: var(--blue-main);
 	color: #fff;
 	border-color: var(--blue-main);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+	transform: translateY(-50%) scale(1.05);
 }
 
-.nav-btn.next:hover {
-	background-color: #e6c100;
-	color: #000;
-	border-color: #e6c100;
+/* СТРЕЛКА ВЛЕВО */
+
+.nav-btn.prev:hover svg {
+	transform: translateX(-6px);
+}
+
+/* СТРЕЛКА ВПРАВО */
+
+.nav-btn.next:hover svg {
+	transform: translateX(6px);
 }
 
 /* ACTIVE */
 
 .nav-btn:active {
-	transform: translateY(-50%) scale(0.96);
+	transform: translateY(-50%) scale(0.95);
 }
 
 /* RESPONSIVE */
