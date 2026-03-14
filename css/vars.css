@@ -1,0 +1,9 @@
+:root {
+	--black: #333;
+	--yellow: #ffd00e;
+	--white: #fff;
+	--purple-gradient: linear-gradient(108deg, #3d25d1 0%, #20117d 100%);
+	--text-muted: #8d8d8d;
+
+	--font-main: 'Fixel Text', sans-serif;
+}

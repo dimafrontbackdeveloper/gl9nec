@@ -1,0 +1,122 @@
+:root {
+	--blue-main: #0047ff; /* Твій насичений синій */
+	--yellow-main: #ffd600; /* Твій жовтий */
+	--white: #ffffff;
+}
+
+.about-card-section {
+	padding: 60px 0;
+	background-color: var(--white);
+}
+
+.about-card {
+	background-color: var(--blue-main);
+	color: var(--white);
+	border-radius: 40px; /* Велике заокруглення як на макеті */
+	display: flex;
+	padding: 60px;
+	gap: 50px;
+	overflow: hidden;
+	position: relative;
+}
+
+/* Ліва частина */
+.about-card__content {
+	flex: 1.2;
+	display: flex;
+	flex-direction: column;
+}
+
+.about-card__title {
+	font-size: 42px;
+	line-height: 1.1;
+	text-transform: uppercase;
+	margin-bottom: 30px;
+}
+
+.about-card__logo-accent {
+	color: var(--yellow-main);
+}
+
+.about-card__description {
+	font-size: 16px;
+	line-height: 1.6;
+	margin-bottom: 40px;
+}
+
+.about-card__description p {
+	margin-bottom: 15px;
+	opacity: 0.9;
+}
+
+.about-card__logos {
+	margin-top: auto; /* Притискає логотипи до низу */
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 40px; /* Відстань між логотипами */
+	padding-top: 30px;
+}
+
+.partner-logo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.partner-logo img {
+	max-height: 45px; /* Обмежуємо висоту, щоб вони були в один рядок */
+	width: auto;
+	max-width: 160px; /* Щоб занадто довгі логотипи не розтягували сітку */
+	transition: all 0.3s ease;
+}
+
+.partner-logo img:hover {
+	opacity: 1;
+	transform: scale(1.05); /* Легкий інтерактив при наведенні */
+}
+
+/* Адаптив під мобілки */
+@media (max-width: 768px) {
+	.about-card__logos {
+		justify-content: center;
+		gap: 25px;
+	}
+
+	.partner-logo img {
+		max-height: 35px;
+	}
+}
+
+/* Права частина з фото */
+.about-card__image-wrapper {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.about-card__img {
+	width: 100%;
+	height: auto;
+	border-radius: 24px; /* Заокруглення самого фото */
+	object-fit: cover;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+	.about-card {
+		flex-direction: column;
+		padding: 40px;
+		gap: 30px;
+	}
+
+	.about-card__title {
+		font-size: 32px;
+	}
+
+	.about-card__image-wrapper {
+		order: -1; /* Фото зверху на мобілках */
+	}
+}

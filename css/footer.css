@@ -1,0 +1,83 @@
+:root {
+	--footer-bg: #4a00ff; /* Фиолетовый цвет фона */
+	--text-white: #ffffff;
+}
+
+.footer {
+	background-color: var(--footer-bg);
+	color: var(--text-white);
+	padding: 60px 20px 40px;
+	font-family: 'Segoe UI', sans-serif;
+	border-radius: 40px 40px 0 0; /* Скругление сверху */
+	position: relative;
+}
+
+.footer-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 30px;
+}
+
+.footer-col {
+	flex: 1;
+	min-width: 250px;
+}
+
+.footer-col h3 {
+	font-size: 18px;
+	margin-bottom: 20px;
+	font-weight: 600;
+}
+
+/* Стилизация текста и ссылок */
+.description {
+	font-size: 13px;
+	line-height: 1.6;
+	opacity: 0.8;
+	margin: 20px 0;
+}
+
+.phone {
+	font-size: 20px;
+	font-weight: bold;
+	margin-bottom: 10px;
+}
+
+.email {
+	color: #fff;
+	text-decoration: none;
+	font-size: 18px;
+	border-bottom: 1px dashed #fff;
+}
+
+/* Кнопка вверх */
+.scroll-top {
+	position: absolute;
+	top: -20px;
+	right: 50px;
+	background: #ffcc00;
+	width: 50px;
+	height: 50px;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #000;
+	cursor: pointer;
+}
+
+/* Сетка для логотипов стартапов */
+.startups-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 15px;
+	align-items: center;
+}
+
+.startups-grid .full-width {
+	grid-column: span 2;
+	margin-top: 10px;
+}

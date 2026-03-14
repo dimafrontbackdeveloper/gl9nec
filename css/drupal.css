@@ -1,0 +1,96 @@
+:root {
+	--blue-main: #0047ff;
+	--yellow-main: #ffd600;
+	--text-dark: #1a1a1b;
+	--white: #ffffff;
+	--card-border: #eaeaea;
+}
+
+.drupal-section {
+	padding: 100px 0;
+	background-color: var(--white);
+}
+
+.section-title {
+	font-size: 48px;
+	line-height: 1.1;
+	color: var(--text-dark);
+	margin-bottom: 60px;
+}
+
+.cards-container {
+	display: flex;
+	gap: 30px;
+	align-items: stretch;
+}
+
+.drupal-card {
+	flex: 1;
+	position: relative;
+	padding: 45px;
+	border-radius: 35px;
+	border: 1px solid var(--card-border);
+	background-color: var(--white);
+	color: var(--text-dark);
+	display: flex;
+	flex-direction: column;
+	/* Плавний перехід всіх властивостей */
+	transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+	cursor: pointer;
+}
+
+.drupal-card__header {
+	height: 50px;
+	margin-bottom: 30px;
+}
+
+.drupal-card__header img {
+	max-height: 100%;
+	object-fit: contain;
+	transition: filter 0.4s ease;
+}
+
+/* ЕФЕКТ ПРИ НАВЕДЕННІ */
+.drupal-card:hover {
+	background-color: var(--blue-main);
+	color: var(--white);
+	border-color: var(--blue-main);
+	transform: translateY(-10px) scale(1.02);
+	box-shadow: 0 20px 40px rgba(0, 71, 255, 0.2);
+	z-index: 5;
+}
+
+/* Робимо логотип білим при наведенні на картку */
+.drupal-card:hover .drupal-card__header img {
+	filter: brightness(0) invert(1);
+}
+
+.drupal-card__heading {
+	font-size: 20px;
+	line-height: 1.4;
+	margin-bottom: 15px;
+}
+
+.drupal-card__text {
+	font-size: 15px;
+	line-height: 1.6;
+	opacity: 0.8;
+}
+
+/* Адаптив */
+@media (max-width: 992px) {
+	.cards-container {
+		overflow-x: auto;
+		padding: 20px 0;
+		gap: 20px;
+	}
+
+	.drupal-card {
+		flex: 0 0 85%;
+	}
+
+	/* На мобільних можна або залишити hover, або зробити першу картку активною за замовчуванням */
+	.drupal-card:hover {
+		transform: none; /* Прибираємо підстрибування на тач-екранах */
+	}
+}

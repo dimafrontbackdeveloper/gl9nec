@@ -1,0 +1,72 @@
+:root {
+	--text-color: #333;
+}
+
+.partners {
+	padding: 60px 20px;
+	font-family: Arial, sans-serif;
+	color: var(--text-color);
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.partners__title {
+	font-size: 48px;
+	font-weight: 800;
+	margin-bottom: 40px;
+	text-align: left;
+}
+
+/* Сетка логотипов */
+.partners__grid {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 30px 20px; /* Отступы между лого: 30px вертикаль, 20px горизонталь */
+}
+
+.partners__item {
+	flex: 0 1 calc(20% - 20px); /* 5 колонок на десктопе */
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-width: 150px;
+}
+
+.partners__item img {
+	max-width: 100%;
+	height: auto;
+	filter: grayscale(1); /* Делаем ч/б как на оригинале */
+	opacity: 0.8;
+	transition: all 0.3s ease;
+}
+
+/* Эффект при наведении (опционально) */
+.partners__item img:hover {
+	filter: grayscale(0);
+	opacity: 1;
+}
+
+.partners__more {
+	margin-top: 30px;
+	font-size: 18px;
+	font-weight: bold;
+	text-align: right;
+}
+
+/* Адаптивность */
+@media (max-width: 992px) {
+	.partners__item {
+		flex: 0 1 calc(33.333% - 20px); /* 3 колонки на планшетах */
+	}
+}
+
+@media (max-width: 576px) {
+	.partners__title {
+		font-size: 32px;
+	}
+	.partners__item {
+		flex: 0 1 calc(50% - 20px); /* 2 колонки на телефонах */
+	}
+}
