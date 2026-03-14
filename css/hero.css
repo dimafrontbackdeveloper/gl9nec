@@ -140,6 +140,10 @@
 	}
 }
 @media (max-width: 768px) {
+	.pagination {
+		justify-content: center;
+	}
+
 	.hero-section {
 		border-radius: 30px;
 	}

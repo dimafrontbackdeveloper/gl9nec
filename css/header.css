@@ -223,3 +223,15 @@
 
 	background: white;
 }
+
+.mobile-menu {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+}
+
+.menu-close {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+}
