@@ -1,22 +1,24 @@
 .hiring-info {
 	padding: 100px 0;
-	background-color: var(--white);
+	background: #ffffff;
 	overflow: hidden;
+	position: relative;
 }
 
-/* Заголовки */
+/* HEADER */
+
 .hiring-info__header {
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-start;
-	margin-bottom: 60px;
 	gap: 40px;
+	margin-bottom: 70px;
 }
 
 .hiring-info__title {
 	font-size: 48px;
 	line-height: 1.1;
-	color: var(--black);
+	color: #111;
 	margin: 0;
 }
 
@@ -24,26 +26,64 @@
 	max-width: 320px;
 	font-size: 15px;
 	line-height: 1.5;
-	color: var(--black);
 	text-align: right;
 }
 
-/* Нахилена картка */
+/* CONTENT */
+
 .hiring-info__content {
-	margin-bottom: 40px; /* Трохи зменшив відступ до нижнього тексту */
+	position: relative;
+	margin-bottom: 40px;
 }
 
+/* Glow effect */
+
+.hiring-info__content::before {
+	content: '';
+	position: absolute;
+	left: -120px;
+	top: -40px;
+
+	width: 420px;
+	height: 260px;
+
+	background: radial-gradient(
+		circle,
+		rgba(255, 214, 0, 0.35) 0%,
+		rgba(255, 214, 0, 0.15) 40%,
+		transparent 70%
+	);
+
+	filter: blur(10px);
+	z-index: 0;
+}
+
+/* CARD */
+
 .hiring-card {
-	background-color: var(--yellow);
+	position: relative;
+	z-index: 2;
+
+	background: #ffd600;
 	padding: 40px;
+
+	max-width: 420px;
+
 	border-radius: 32px;
-	max-width: 400px;
-	transform: rotate(-4deg);
-	box-shadow: 15px 15px 0px rgba(0, 0, 0, 0.03);
+
+	transform: rotate(-6deg);
+
+	box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+
+	transition: transform 0.3s ease;
+}
+
+.hiring-card:hover {
+	transform: rotate(-4deg) translateY(-4px);
 }
 
 .hiring-card__stars {
-	color: var(--white);
+	color: white;
 	font-size: 20px;
 	letter-spacing: 6px;
 	margin-bottom: 15px;
@@ -52,60 +92,90 @@
 .hiring-card__text {
 	font-size: 16px;
 	line-height: 1.6;
-	color: var(--black);
+	color: #111;
 }
 
-/* Нижній блок без лінії */
+/* FOOTER */
+
 .hiring-info__footer {
 	display: flex;
-	justify-content: space-between;
 	align-items: center;
+	position: relative;
 	gap: 50px;
-	padding-top: 10px; /* Прибрав великий паддінг, бо лінії немає */
 }
 
 .hiring-info__bottom-text {
-	max-width: 650px;
+	max-width: 620px;
 	font-size: 16px;
 	line-height: 1.7;
-	color: var(--black);
 	margin: 0;
 }
 
-/* Великий смайлик */
+/* EMOJI */
+
 .hiring-emoji {
-	position: relative;
-	font-size: 150px; /* Ще трохи збільшив для солідності */
+	position: absolute;
+	right: 0;
+	bottom: -20px;
+
+	font-size: 140px;
 	line-height: 1;
-	flex-shrink: 0;
-	margin-right: 60px;
+
 	user-select: none;
 }
 
 .hiring-emoji__stars {
 	position: absolute;
-	top: -5px;
 	left: -40px;
-	color: #8a2be2; /* Фіолетовий */
-	font-size: 34px;
-	line-height: 1.1;
-	transform: rotate(12deg);
+	top: 10px;
+
+	color: #7b2cff;
+	font-size: 32px;
+
+	transform: rotate(10deg);
 }
 
-/* Адаптив */
+.emoji-img {
+	display: inline-block;
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 1024px) {
-	.hiring-info__header,
-	.hiring-info__footer {
+	.hiring-info__header {
 		flex-direction: column;
-		align-items: flex-start;
 	}
 
 	.hiring-info__subtitle {
 		text-align: left;
 	}
 
+	.hiring-info__footer {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
 	.hiring-emoji {
+		position: relative;
+		right: auto;
+		bottom: auto;
+		margin-top: 30px;
 		font-size: 110px;
-		margin: 20px 0 0 40px;
 	}
 }
+
+@media (max-width: 768px) {
+	.hiring-info__title {
+		font-size: 36px;
+	}
+
+	.hiring-card {
+		transform: rotate(-4deg);
+	}
+
+	.hiring-info__content::before {
+		left: -60px;
+	}
+}
+
+

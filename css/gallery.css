@@ -10,40 +10,53 @@
 }
 
 .gallery-wrapper {
-	display: flex;
-	align-items: center;
 	position: relative;
 	max-width: 1240px;
 	margin: 0 auto;
 }
 
+/* GRID */
+
 .gallery-grid {
-	display: flex; /* Змінюємо grid на flex для роботи скролу */
+	display: flex;
 	gap: 20px;
+
 	overflow-x: auto;
 	scroll-behavior: smooth;
 	scroll-snap-type: x mandatory;
+
 	padding: 10px 0;
-	scrollbar-width: none; /* Для Firefox */
+
+	scrollbar-width: none;
+	align-items: center; /* важливо */
 }
 
 .gallery-grid::-webkit-scrollbar {
-	display: none; /* Для Chrome/Safari */
+	display: none;
 }
 
+/* ITEM */
+
 .gallery-item {
-	flex: 0 0 calc(25% - 15px); /* Показуємо 4 фото в ряд */
-	aspect-ratio: 4 / 5;
-	overflow: hidden;
+	flex: 0 0 calc(25% - 15px);
+
 	border-radius: var(--border-radius);
+	overflow: hidden;
+
 	scroll-snap-align: start;
+
+	display: flex;
 }
+
+/* IMAGE */
 
 .gallery-item img {
 	width: 100%;
-	height: 100%;
-	object-fit: cover;
+	height: auto; /* ключове */
 	display: block;
+
+	border-radius: var(--border-radius);
+
 	transition: transform 0.5s ease;
 }
 
@@ -51,28 +64,44 @@
 	transform: scale(1.05);
 }
 
-/* Навігація */
+/* NAV BUTTONS */
+
 .nav-btn {
-	width: 50px;
-	height: 50px;
-	border-radius: 12px;
-	border: 1px solid #eaeaea;
-	background: white;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	cursor: pointer;
 	position: absolute;
 	top: 50%;
 	transform: translateY(-50%);
+
+	width: 50px;
+	height: 50px;
+
+	border-radius: 12px;
+	border: 1px solid #eaeaea;
+
+	background: #fff;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	cursor: pointer;
 	z-index: 10;
+
 	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+.nav-btn svg {
+	width: 24px;
+	height: 24px;
+}
+
+/* LEFT */
 
 .nav-btn.prev {
 	left: -25px;
 	color: var(--blue-main);
 }
+
+/* RIGHT */
 
 .nav-btn.next {
 	right: -25px;
@@ -81,7 +110,10 @@
 	color: #000;
 }
 
+/* HOVER */
+
 .nav-btn:hover {
+	transform: translateY(-50%) scale(1.05);
 	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 	background-color: var(--blue-main);
 	color: #fff;
@@ -89,18 +121,28 @@
 }
 
 .nav-btn.next:hover {
-	background-color: #e6c100; /* Темніший жовтий при ховері */
+	background-color: #e6c100;
 	color: #000;
+	border-color: #e6c100;
 }
 
-/* Адаптивність */
+/* ACTIVE */
+
+.nav-btn:active {
+	transform: translateY(-50%) scale(0.96);
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 1024px) {
 	.gallery-item {
 		flex: 0 0 calc(50% - 10px);
 	}
+
 	.nav-btn.prev {
 		left: 10px;
 	}
+
 	.nav-btn.next {
 		right: 10px;
 	}
@@ -109,5 +151,10 @@
 @media (max-width: 600px) {
 	.gallery-item {
 		flex: 0 0 85%;
-	} /* На мобільних показуємо майже одну цілу фотку */
+	}
+
+	.nav-btn {
+		width: 44px;
+		height: 44px;
+	}
 }

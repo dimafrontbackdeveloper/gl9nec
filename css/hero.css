@@ -39,13 +39,46 @@
 }
 
 .btn-primary {
-	background-color: var(--yellow);
+	background: var(--yellow);
 	color: var(--black);
-	padding: 20px 40px;
-	border-radius: 15px;
+	padding: 20px 42px;
+	border-radius: 16px;
+
 	font-size: 16px;
 	font-weight: 600;
-	transition: 0.3s;
+
+	border: none;
+	cursor: pointer;
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+
+	transition: all 0.25s ease;
+
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* hover */
+
+.btn-primary:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 18px 35px rgba(0, 0, 0, 0.2);
+	background: #ffe44d;
+}
+
+/* active */
+
+.btn-primary:active {
+	transform: translateY(0);
+	box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* focus (accessibility) */
+
+.btn-primary:focus-visible {
+	outline: 2px solid white;
+	outline-offset: 3px;
 }
 
 .pagination {
