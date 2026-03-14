@@ -1,29 +1,26 @@
 :root {
-	--footer-bg: #4a00ff; /* Фиолетовый цвет фона */
 	--text-white: #ffffff;
 }
 
 .footer {
-	background-color: var(--footer-bg);
+	background: linear-gradient(135deg, #5a00ff 0%, #3a00c8 100%);
 	color: var(--text-white);
-	padding: 60px 20px 40px;
+	padding: 70px 40px 50px;
 	font-family: 'Segoe UI', sans-serif;
-	border-radius: 40px 40px 0 0; /* Скругление сверху */
+	border-radius: 40px 40px 0 0;
 	position: relative;
 }
 
 .footer-container {
-	max-width: 1200px;
+	max-width: 1300px;
 	margin: 0 auto;
 	display: flex;
-	flex-wrap: wrap;
 	justify-content: space-between;
-	gap: 30px;
+	gap: 60px;
 }
 
 .footer-col {
 	flex: 1;
-	min-width: 250px;
 }
 
 .footer-col h3 {
@@ -32,18 +29,32 @@
 	font-weight: 600;
 }
 
-/* Стилизация текста и ссылок */
+.logo img {
+	width: 160px;
+}
+
 .description {
-	font-size: 13px;
+	font-size: 14px;
 	line-height: 1.6;
-	opacity: 0.8;
-	margin: 20px 0;
+	margin: 20px 0 25px;
+	max-width: 320px;
+	color: var(--text-white);
+}
+
+.copyright {
+	font-size: 14px;
+	margin-top: 15px;
 }
 
 .phone {
-	font-size: 20px;
-	font-weight: bold;
-	margin-bottom: 10px;
+	font-size: 22px;
+	font-weight: 700;
+	margin-bottom: 8px;
+}
+
+.phone span {
+	font-size: 14px;
+	font-weight: 400;
 }
 
 .email {
@@ -51,33 +62,153 @@
 	text-decoration: none;
 	font-size: 18px;
 	border-bottom: 1px dashed #fff;
+	display: inline-block;
+	margin-bottom: 15px;
 }
 
-/* Кнопка вверх */
+.socials {
+	display: flex;
+	gap: 15px;
+	margin-top: 10px;
+}
+
+.socials a {
+	color: #fff;
+	font-size: 18px;
+}
+
+address {
+	font-style: normal;
+	line-height: 1.6;
+}
+
+.gps {
+	margin-top: 10px;
+}
+
+.gps a {
+	color: #fff;
+	text-decoration: underline;
+}
+
+/* стартапы */
+
+.startups-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 120px);
+	gap: 15px;
+}
+
+.startups-grid img {
+	width: 120px;
+	height: auto;
+	background: #fff;
+	padding: 6px;
+	border-radius: 4px;
+}
+
+.startups-grid .full-width {
+	grid-column: span 2;
+	width: 120px;
+	justify-self: start;
+}
+
+/* кнопка вверх */
+
 .scroll-top {
 	position: absolute;
-	top: -20px;
-	right: 50px;
-	background: #ffcc00;
-	width: 50px;
-	height: 50px;
+	top: -25px;
+	right: 40px;
+	background: #ffc400;
+	width: 45px;
+	height: 45px;
 	border-radius: 8px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	color: #000;
+	font-size: 20px;
 	cursor: pointer;
+	box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
 }
 
-/* Сетка для логотипов стартапов */
-.startups-grid {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 15px;
-	align-items: center;
+/* ====== 1200px ====== */
+
+@media (max-width: 1200px) {
+	.footer {
+		padding: 60px 30px 40px;
+	}
+
+	.footer-container {
+		gap: 40px;
+	}
 }
 
-.startups-grid .full-width {
-	grid-column: span 2;
-	margin-top: 10px;
+/* ====== 900px (2 колонки) ====== */
+
+@media (max-width: 900px) {
+	.footer-container {
+		flex-wrap: wrap;
+	}
+
+	.footer-col {
+		flex: 0 0 calc(50% - 20px);
+	}
+
+	.description {
+		max-width: 100%;
+	}
+
+	.startups-grid {
+		grid-template-columns: repeat(2, 100px);
+	}
+
+	.startups-grid img {
+		width: 100px;
+	}
+}
+
+/* ====== 600px (1 колонка) ====== */
+
+@media (max-width: 600px) {
+	.footer {
+		padding: 50px 20px 40px;
+		border-radius: 30px 30px 0 0;
+	}
+
+	.footer-container {
+		flex-direction: column;
+		gap: 35px;
+	}
+
+	.footer-col {
+		flex: 100%;
+	}
+
+	.logo img {
+		width: 140px;
+	}
+
+	.phone {
+		font-size: 20px;
+	}
+
+	.email {
+		font-size: 16px;
+	}
+
+	.startups-grid {
+		grid-template-columns: repeat(2, 90px);
+	}
+
+	.startups-grid img {
+		width: 90px;
+	}
+
+	.scroll-top {
+		right: 20px;
+		top: -22px;
+		width: 40px;
+		height: 40px;
+	}
 }
