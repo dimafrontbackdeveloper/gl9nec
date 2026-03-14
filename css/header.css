@@ -1,4 +1,9 @@
+/* ===== HEADER ===== */
+
 .header {
+	position: relative;
+	z-index: 100;
+
 	height: 100px;
 	display: flex;
 	align-items: center;
@@ -11,13 +16,13 @@
 	width: 100%;
 }
 
-/* ===== ЛОГО ===== */
+/* ===== LOGO ===== */
 
 .logo__img {
 	width: 204px;
 }
 
-/* ===== НАВИГАЦИЯ ===== */
+/* ===== NAVIGATION ===== */
 
 .nav__list {
 	display: flex;
@@ -31,7 +36,7 @@
 	transition: color 0.3s ease;
 }
 
-/* underline анимация */
+/* underline animation */
 
 .nav__link::after {
 	content: '';
@@ -52,7 +57,7 @@
 	width: 100%;
 }
 
-/* ===== ПРАВАЯ ЧАСТЬ ===== */
+/* ===== RIGHT SIDE ===== */
 
 .header__right {
 	display: flex;
@@ -60,18 +65,11 @@
 	gap: 30px;
 }
 
-/* ===== СОЦСЕТИ ===== */
+/* ===== SOCIALS ===== */
 
 .socials {
 	display: flex;
 	gap: 10px;
-}
-
-.socials__link {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	transition: transform 0.25s ease;
 }
 
 .socials__link img {
@@ -82,14 +80,12 @@
 		filter 0.25s ease;
 }
 
-/* hover эффект */
-
 .socials__link:hover img {
 	transform: translateY(-4px) scale(1.15);
 	filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
 }
 
-/* ===== КОНТАКТЫ ===== */
+/* ===== CONTACT ===== */
 
 .contact-info__time {
 	display: block;
@@ -98,21 +94,15 @@
 	text-align: right;
 }
 
-/* номер телефона */
-
 .contact-info__phone {
 	font-size: 18px;
 	font-weight: 700;
-	position: relative;
 	display: inline-block;
 	transition:
 		transform 0.2s ease,
 		color 0.2s ease;
-
 	animation: phonePulse 2.5s infinite;
 }
-
-/* пульс */
 
 @keyframes phonePulse {
 	0% {
@@ -126,15 +116,11 @@
 	}
 }
 
-/* hover */
-
 .contact-info__phone:hover {
 	color: #5a00ff;
 	transform: scale(1.08);
 	animation: phoneShake 0.4s;
 }
-
-/* shake */
 
 @keyframes phoneShake {
 	0% {
@@ -154,7 +140,44 @@
 	}
 }
 
-/* ===== АДАПТИВ ===== */
+/* ===== BURGER ===== */
+
+.burger {
+	display: none;
+	flex-direction: column;
+	justify-content: center;
+	gap: 5px;
+	width: 30px;
+	height: 25px;
+	background: none;
+	border: none;
+	cursor: pointer;
+	z-index: 100;
+}
+
+.burger span {
+	width: 100%;
+	height: 3px;
+	background: #000;
+	border-radius: 2px;
+	transition: 0.3s;
+}
+
+/* burger animation */
+
+.burger.active span:nth-child(1) {
+	transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burger.active span:nth-child(2) {
+	opacity: 0;
+}
+
+.burger.active span:nth-child(3) {
+	transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ===== MOBILE ===== */
 
 @media (max-width: 992px) {
 	.header__right {
@@ -163,7 +186,40 @@
 }
 
 @media (max-width: 768px) {
-	.nav {
-		display: none;
+	.burger {
+		display: flex;
 	}
+
+	.nav {
+		position: fixed;
+		top: 0;
+		right: -100%;
+		width: 260px;
+		height: 100vh;
+		background: white;
+		padding: 120px 30px;
+		transition: 0.4s;
+		box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+	}
+
+	.nav.active {
+		right: 0;
+	}
+
+	.nav__list {
+		flex-direction: column;
+		gap: 25px;
+	}
+}
+
+.mobile-menu {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100vh;
+
+	z-index: 9999; /* велике значення */
+
+	background: white;
 }
