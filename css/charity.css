@@ -64,6 +64,15 @@
 	font-size: 14px;
 }
 
+.category-item img {
+	display: inline-block;
+}
+
+.category-item span {
+	display: inline-block;
+	width: 100%;
+}
+
 .category-item .icon {
 	font-size: 32px;
 	margin-bottom: 10px;
@@ -83,17 +92,88 @@
 	border-radius: 25px; /* Скругление как на фото */
 }
 
-/* Адаптив для мобильных устройств */
-@media (max-width: 768px) {
-	.image-gallery {
-		grid-template-columns: 1fr;
+/* --- Адаптив для благотворительной секции --- */
+
+/* Планшеты (до 1024px) */
+@media (max-width: 1024px) {
+	.title {
+		font-size: 38px;
 	}
+
+	.donation-amount .amount {
+		font-size: 70px; /* Немного уменьшаем цифру */
+	}
+
+	.image-gallery {
+		grid-template-columns: repeat(2, 1fr); /* 2 колонки вместо 3 */
+	}
+}
+
+/* Смартфоны (до 768px) */
+@media (max-width: 768px) {
+	.charity-section {
+		padding: 40px 15px;
+	}
+
+	.title {
+		font-size: 32px;
+		text-align: center;
+	}
+
+	.description {
+		font-size: 15px;
+		text-align: center;
+		margin: 0 auto 40px;
+	}
+
 	.stats-grid {
 		flex-direction: column;
-		align-items: flex-start;
+		align-items: center; /* Центрируем контент */
+		text-align: center;
+		gap: 40px;
 	}
+
+	.donation-amount .amount {
+		font-size: 60px;
+	}
+
+	.donation-amount .amount span {
+		font-size: 28px;
+	}
+
 	.categories {
-		flex-wrap: wrap;
-		justify-content: flex-start;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr); /* Иконки в 2 ряда по 2 штуки */
+		gap: 20px;
+		width: 100%;
+	}
+
+	.category-item {
+		padding: 15px;
+		border-radius: 15px;
+	}
+
+	.image-gallery {
+		grid-template-columns: 1fr; /* Галерея в одну колонку */
+		gap: 15px;
+	}
+
+	.gallery-item img {
+		height: 200px; /* Уменьшаем высоту фото на мобилках */
+	}
+}
+
+/* Маленькие телефоны (до 480px) */
+@media (max-width: 480px) {
+	.title {
+		font-size: 26px;
+	}
+
+	.donation-amount .amount {
+		font-size: 50px;
+	}
+
+	.categories {
+		grid-template-columns: 1fr; /* Иконки в один ряд */
 	}
 }
