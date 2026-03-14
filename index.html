@@ -4,6 +4,7 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>GL.ua — Вебстудія №1</title>
+		<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 		<link rel="stylesheet" href="style.css" />
 	</head>
 	<body>
@@ -58,7 +59,7 @@
 		</header>
 
 		<main>
-			<section class="hero-section" id="hero-section">
+			<section class="hero-section" id="hero-section" data-aos="fade-up">
 				<div class="container hero-container">
 					<div class="hero-content">
 						<span class="hero-subtitle fixel-regular"
@@ -149,7 +150,11 @@
 					</div>
 				</div>
 			</section>
-			<section class="about-card-section" id="about-card-section">
+			<section
+				class="about-card-section"
+				id="about-card-section"
+				data-aos="fade-up"
+			>
 				<div class="container">
 					<div class="about-card">
 						<div class="about-card__content">
@@ -455,7 +460,7 @@
 
 					<div class="cards-slider-wrapper">
 						<div class="cards-container" id="drupalSlider">
-							<div class="drupal-card">
+							<div class="drupal-card" data-aos="fade-right">
 								<div class="drupal-card__header">
 									<img
 										src="./assets/images/logo-drupal-ua.png"
@@ -471,7 +476,7 @@
 								</p>
 							</div>
 
-							<div class="drupal-card">
+							<div class="drupal-card" data-aos="fade-bottom">
 								<div class="drupal-card__header">
 									<img
 										src="./assets/images/logo-drupal-ua.png"
@@ -487,7 +492,7 @@
 								</p>
 							</div>
 
-							<div class="drupal-card">
+							<div class="drupal-card" data-aos="fade-left">
 								<div class="drupal-card__header">
 									<img
 										src="./assets/images/logo-drupal-ua.png"
@@ -579,16 +584,16 @@
 			</section>
 			<section class="charity-section">
 				<div class="container">
-					<h2 class="title">Ми допомагаємо ЗСУ разом!</h2>
+					<h2 class="title" data-aos="fade-up">Ми допомагаємо ЗСУ разом!</h2>
 
-					<p class="description">
+					<p class="description" data-aos="fade-up">
 						Наша команда <strong>активно підтримує захисників України</strong>,
 						перераховуючи частину прибутку на потреби ЗСУ. Ми пишаємося тим, що
 						можемо бути частиною великої справи — допомоги тим, хто бореться за
 						нашу свободу та безпеку. <strong>Разом ми сильніші.</strong>
 					</p>
 
-					<div class="stats-grid">
+					<div class="stats-grid" data-aos="fade-up">
 						<div class="donation-amount">
 							<span class="label">Нами було пожертвувано близько:</span>
 							<div class="amount">2 <span>млн. грн</span></div>
@@ -613,7 +618,7 @@
 						</div>
 					</div>
 
-					<div class="image-gallery">
+					<div class="image-gallery" data-aos="fade-up">
 						<div class="gallery-item">
 							<img src="./assets/images/people.png" alt="Team" />
 						</div>
@@ -685,6 +690,13 @@
 
 			<a href="#header" class="scroll-top"></a>
 		</footer>
+		<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+		<script>
+			AOS.init({
+				duration: 800,
+				once: true,
+			})
+		</script>
 		<script src="./script.js"></script>
 	</body>
 </html>

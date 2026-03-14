@@ -19,7 +19,7 @@
 	text-transform: none;
 }
 
-.description {
+.charity .description {
 	font-size: 16px;
 	line-height: 1.6;
 	color: var(--text-color);
@@ -120,7 +120,8 @@
 		text-align: center;
 	}
 
-	.description {
+	.charity .description {
+		color: var(--primary-color);
 		font-size: 15px;
 		text-align: center;
 		margin: 0 auto 40px;

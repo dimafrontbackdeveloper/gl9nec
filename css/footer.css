@@ -33,7 +33,7 @@
 	width: 160px;
 }
 
-.description {
+.footer .description {
 	font-size: 14px;
 	line-height: 1.6;
 	margin: 20px 0 25px;
@@ -185,7 +185,7 @@ address {
 		flex: 0 0 calc(50% - 20px);
 	}
 
-	.description {
+	.footer .description {
 		max-width: 100%;
 	}
 
